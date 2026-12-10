@@ -1,14 +1,20 @@
-[English](README.md) | Español | [Русский](README.ru.md)
-
 # IconForge
 
-## Propósito
+<img src="src/img/icon-192x192.png" alt="IconForge icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Render Canvas API](https://img.shields.io/badge/Render-Canvas%20API-4472C4)
+![JSZip 3.10.1](https://img.shields.io/badge/JSZip-3.10.1-3C873A)
+![App PWA](https://img.shields.io/badge/App-PWA-5A0FC8?logo=pwa&logoColor=white)
+[![Check](https://github.com/d9911/IconForge/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/IconForge/actions/workflows/check.yml)
 
 IconForge es una herramienta de navegador para crear un conjunto de iconos PWA y un favicon a partir de una imagen proporcionada por la persona usuaria.
 
-## Dirección web
+**En línea:** [icon.d9911.org](https://icon.d9911.org/)
 
-<https://icon-forge.d9911.org/>
+![Interfaz de IconForge](docs/screenshot.png)
 
 ## Funciones verificadas
 
@@ -19,12 +25,6 @@ IconForge es una herramienta de navegador para crear un conjunto de iconos PWA y
 - Descarga PNG individuales, un `favicon.ico`, un `manifest.json` generado o un archivo ZIP; el manifiesto también se puede copiar al portapapeles.
 - Guarda los ajustes del generador en `localStorage` del navegador.
 - Incluye un manifiesto web y registra `sw.js`, cuya lista de caché contiene los archivos de la aplicación y la URL de JSZip. Esto describe solamente la implementación incluida; la compatibilidad del navegador y la disponibilidad de los recursos almacenados en caché siguen determinando su comportamiento.
-
-## Uso
-
-1. Añade una imagen eligiendo un archivo o soltándolo en el área de carga.
-2. Ajusta los iconos y el manifiesto, y selecciona **Generar iconos**.
-3. Descarga los archivos necesarios por separado, descarga el archivo ZIP o copia/descarga el manifiesto generado.
 
 ## Desarrollo local y compilación
 
@@ -41,10 +41,12 @@ El repositorio no contiene un manifiesto de paquetes, lockfile ni configuración
 
 La app usa HTML, CSS y JavaScript del navegador, las API Canvas, File/Blob, Clipboard, `localStorage`, Web App Manifest y Service Worker. JSZip 3.10.1 se carga desde cdnjs en tiempo de ejecución para crear ZIP. No hay configuración de dependencias de Node.js en el repositorio.
 
-## Licencia
-
-Los términos de distribución y licencia están en [LICENSE](LICENSE), incluidos los términos adicionales específicos del proyecto.
-
 ## Autor
 
 El aviso de copyright del repositorio identifica a Denis Gutsuliak (`d9911.org`), 2024–2025.
+
+## Licencia
+
+Lee los términos completos en [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

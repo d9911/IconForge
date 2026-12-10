@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (flag) flag.textContent = details.flag;
     if (label) label.textContent = details.label;
-    if (languageButton) languageButton.setAttribute('aria-label', `${iconForgeTranslate('language')}: ${details.label}`);
+    if (languageButton) languageButton.querySelector('.language-menu__sr')?.replaceChildren(`${iconForgeTranslate('language')}: `);
     if (languageSelect) languageSelect.value = iconForgeLanguage;
     languageOptions.forEach(option => {
       option.setAttribute('aria-checked', String(option.dataset.language === iconForgeLanguage));

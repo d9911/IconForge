@@ -1,14 +1,20 @@
-[English](README.md) | [Español](README.es.md) | Русский
-
 # IconForge
 
-## Назначение
+<img src="src/img/icon-192x192.png" alt="IconForge icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Render Canvas API](https://img.shields.io/badge/Render-Canvas%20API-4472C4)
+![JSZip 3.10.1](https://img.shields.io/badge/JSZip-3.10.1-3C873A)
+![App PWA](https://img.shields.io/badge/App-PWA-5A0FC8?logo=pwa&logoColor=white)
+[![Check](https://github.com/d9911/IconForge/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/IconForge/actions/workflows/check.yml)
 
 IconForge — браузерный инструмент для создания набора PWA-иконок и favicon из одного изображения пользователя.
 
-## Веб-адрес
+**Онлайн:** [icon.d9911.org](https://icon.d9911.org/)
 
-<https://icon-forge.d9911.org/>
+![Интерфейс IconForge](docs/screenshot.png)
 
 ## Подтверждённые возможности
 
@@ -19,12 +25,6 @@ IconForge — браузерный инструмент для создания 
 - Скачивает отдельные PNG, `favicon.ico`, сгенерированный `manifest.json` или ZIP-архив; manifest также можно скопировать в буфер обмена.
 - Хранит настройки генератора в браузерном `localStorage`.
 - Содержит web manifest и регистрирует `sw.js`, чей список кэша включает файлы приложения и URL JSZip. Это описание включённой реализации; поддержка браузером и доступность кэшированных ресурсов по-прежнему определяют её работу.
-
-## Использование
-
-1. Добавьте изображение выбором файла или перетаскиванием в область загрузки.
-2. Настройте иконки и manifest, затем нажмите **Сгенерировать иконки**.
-3. Скачайте нужные файлы по отдельности, ZIP-архив либо скопируйте/скачайте сгенерированный manifest.
 
 ## Локальная разработка и сборка
 
@@ -41,10 +41,12 @@ IconForge — браузерный инструмент для создания 
 
 Приложение использует браузерные HTML, CSS и JavaScript, API Canvas, File/Blob, Clipboard, `localStorage`, Web App Manifest и Service Worker. JSZip 3.10.1 загружается с cdnjs во время работы для создания ZIP. Конфигурация Node.js-зависимостей не отслеживается.
 
-## Лицензия
-
-Условия распространения и лицензирования находятся в [LICENSE](LICENSE), включая дополнительные условия, специфичные для этого проекта.
-
 ## Автор
 
 Уведомление о copyright в репозитории указывает Denis Gutsuliak (`d9911.org`), 2024–2025.
+
+## Лицензия
+
+Полные условия — в файле [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

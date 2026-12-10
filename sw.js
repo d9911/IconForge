@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iconforge-v3';
+const CACHE_NAME = 'iconforge-v5';
 const urlsToCache = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const urlsToCache = [
   './src/img/favicon.ico',
   './src/img/icon-16x16.png',
   './src/img/icon-32x32.png',
+  './src/img/icon-64x64.png',
   './src/img/icon-180x180.png',
   './src/img/icon-192x192.png',
   './src/img/icon-512x512.png',
