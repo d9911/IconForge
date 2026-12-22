@@ -116,6 +116,39 @@
   font-size: 1rem;
 }
 
+/* Looks like the diamond of the book fold. */
+.footer__design {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-block: -0.5rem;
+  place-items: center;
+  cursor: default;
+}
+
+.footer__design::before {
+  width: 9px;
+  height: 9px;
+  background: var(--gilt-faint);
+  content: '';
+  rotate: 45deg;
+  transition: background-color 150ms;
+}
+
+.footer__design:hover::before {
+  background: var(--gilt);
+}
+
+.footer__design:not([data-copy-design=''])::before {
+  background: var(--ivory);
+  outline: 1px solid var(--gilt);
+  outline-offset: 3px;
+}
+
+.footer__design[data-copy-design='failed']::before {
+  background: var(--error);
+}
+
 .footer__links {
   display: flex;
   gap: 1.5rem;
@@ -142,5 +175,13 @@
   .leaf + .leaf {
     border-top: 1px solid var(--gilt-faint);
     border-left: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .spread::before,
+  .spread::after {
+    background: CanvasText;
+    forced-color-adjust: none;
   }
 }

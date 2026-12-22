@@ -27,3 +27,11 @@
   --error: #96271f;
   color-scheme: light;
 }
+
+/* The visitor asked the system for more contrast. */
+@media (prefers-contrast: more) {
+  :root[data-theme] {
+    --gilt-faint: var(--gilt);
+    --muted: var(--ivory);
+  }
+}

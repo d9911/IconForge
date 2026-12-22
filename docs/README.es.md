@@ -10,25 +10,64 @@
 ![App PWA](https://img.shields.io/badge/App-PWA-5A0FC8?logo=pwa&logoColor=white)
 [![Check](https://github.com/d9911/IconForge/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/IconForge/actions/workflows/check.yml)
 
-IconForge es una herramienta de navegador para crear un conjunto de iconos PWA y un favicon a partir de una imagen proporcionada por la persona usuaria.
+Convierte una imagen en un conjunto completo de iconos para una aplicación web: PNG, `favicon.ico` y `manifest.json` en un solo ZIP. La imagen se procesa en el navegador y no se sube a ningún sitio.
 
 **En línea:** [icon.d9911.org](https://icon.d9911.org/)
 
-![Interfaz de IconForge](screenshot.png)
+![Imagen y ajustes](screenshot.png)
 
-## Funciones verificadas
+## Funciones
 
-- Selecciona o arrastra una imagen a la página y genera iconos PNG en lienzos.
-- Configura el nombre de la aplicación, el nombre corto, los colores de tema y fondo, el radio de las esquinas, el relleno, el fondo y el conjunto completo o mínimo de iconos.
-- Genera el conjunto completo en 16, 32, 48, 72, 96, 128, 144, 152, 192, 256, 384 y 512 píxeles, o el conjunto mínimo en 16, 32, 180, 192 y 512 píxeles.
+- Acepta una imagen de hasta 10 MB arrastrándola o desde el selector de archivos.
 - Conserva las proporciones de las imágenes que no son cuadradas.
-- Descarga PNG individuales, un `favicon.ico`, un `manifest.json` generado o un archivo ZIP; el manifiesto también se puede copiar al portapapeles.
-- Guarda los ajustes del generador en `localStorage` del navegador.
-- Funciona sin conexión después de la primera visita: `sw.js` guarda los archivos de la aplicación y los usa cuando no hay red.
+- Ajusta el radio de las esquinas (0–50%), el relleno (0–30%) y el color de fondo, o deja los iconos sin fondo.
+- Muestra cada icono antes de la descarga y los guarda uno a uno o todos juntos.
+- Crea `manifest.json` a partir del nombre, el nombre corto y los colores; se puede descargar o copiar.
+- Recuerda los ajustes en `localStorage`.
+- Se instala como aplicación y funciona sin conexión después de la primera visita.
+- Ofrece temas claro, oscuro y automático e interfaz en inglés, español y ruso.
 
-## Desarrollo local y compilación
+## Capturas
 
-El sitio está hecho con módulos ES, por lo que necesita un servidor HTTP; no funciona al abrir el archivo directamente. Con Node.js 22 o posterior:
+![Conjunto de iconos listo](icon-set.png)
+
+| Tema claro | Teléfono |
+| --- | --- |
+| ![Tema claro](light.png) | <img src="phone.png" alt="Teléfono" width="240"> |
+
+## Cómo se usa
+
+1. Abre [icon.d9911.org](https://icon.d9911.org/) y arrastra una imagen. Un SVG o un PNG cuadrado de al menos 512 px da el resultado más nítido.
+2. Introduce el nombre de la aplicación y ajusta los colores, las esquinas y el relleno.
+3. Genera los iconos y descarga el archivo ZIP.
+4. Descomprime el archivo en la raíz de tu sitio y añade dos líneas a `<head>`:
+
+```html
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+```
+
+Antes de publicar, revisa `description`, `lang` y `shortcuts` en `manifest.json`: contienen valores de ejemplo en ruso.
+
+## Contenido del archivo
+
+| Archivo | Contenido |
+| --- | --- |
+| `icons/icon-*.png` | iconos PNG del conjunto elegido |
+| `favicon.ico` | 16 y 32 px en un solo archivo |
+| `manifest.json` | nombre, colores y lista de iconos |
+| `README.md` | instrucciones de instalación en ruso |
+
+### Tamaños de los iconos
+
+| Conjunto | Tamaños, px |
+| --- | --- |
+| Completo | 16, 32, 48, 72, 96, 128, 144, 152, 192, 256, 384, 512 |
+| Mínimo | 16, 32, 180, 192, 512 |
+
+## Ejecución local
+
+El sitio está hecho con módulos ES, por lo que necesita un servidor HTTP; abrir el archivo directamente no funciona. Con Node.js 22 o posterior:
 
 ```bash
 npm run dev     # Wrangler con las cabeceras de producción
@@ -36,34 +75,34 @@ npm run check   # sintaxis y referencias a archivos locales
 npm test        # pruebas del dominio y de la lista del service worker
 ```
 
-Sin Node.js, ejecute `python3 -m http.server 8000` y abra [http://localhost:8000](http://localhost:8000).
+Sin Node.js, ejecuta `python3 -m http.server 8000` y abre [http://localhost:8000](http://localhost:8000).
 
-Todas las rutas son relativas, así que los mismos archivos funcionan en [icon.d9911.org](https://icon.d9911.org/) y en [d9911.github.io/IconForge](https://d9911.github.io/IconForge/). Después de cambiar archivos en `src/`, aumente la versión de la caché en `sw.js`.
+Todas las rutas son relativas, así que los mismos archivos funcionan en [icon.d9911.org](https://icon.d9911.org/) y en [d9911.github.io/IconForge](https://d9911.github.io/IconForge/). Después de cambiar archivos en `src/`, aumenta la versión de la caché en `sw.js`.
 
 ## Estructura
 
 ```text
 index.html              marcado y metadatos
 sw.js                   caché sin conexión
-wrangler.jsonc          configuración de publicación en Cloudflare
+wrangler.jsonc          configuración de despliegue en Cloudflare
 src/                    código de la aplicación
   app/                  punto de entrada que conecta las funciones y estilos globales
   features/
     source-image/       comprobación, carga y vista previa del archivo
     icon-settings/      formulario, guardado, valores predeterminados
     icon-set/           tamaños, manifiesto, exportación ICO y ZIP
-    language/
+    language/           domain, locales, ui
     theme/
   shared/               acceso a localStorage, mensajes
   vendor/               JSZip 3.10.1 (MIT o GPLv3)
   fonts/                EB Garamond (SIL OFL 1.1)
 ```
 
-`domain` contiene reglas sin API del navegador y está cubierto por pruebas. Las funciones no se importan entre sí; las conecta `src/app/main.js`. La página carga estos módulos directamente, sin compilación.
+`domain` contiene reglas sin API del navegador y está cubierto por pruebas. Las funciones no se importan entre sí; `src/app/main.js` las conecta. La página carga estos módulos directamente, sin compilación.
 
-## Tecnologías y dependencias de ejecución
+## Tecnologías
 
-HTML, CSS, JavaScript y las API Canvas, File/Blob, Clipboard, Web Storage, Web App Manifest y Service Worker. JSZip 3.10.1 está en `src/vendor/` y se carga al crear el ZIP.
+HTML, CSS, JavaScript y las API Canvas, File, Clipboard, Web Storage, Web App Manifest y Service Worker. JSZip está en `src/vendor/` y solo se carga al crear un ZIP.
 
 ## Autor
 
@@ -71,6 +110,6 @@ Denis Gutsuliak ([d9911.org](https://d9911.org/)).
 
 ## Licencia
 
-Lee los términos completos en [LICENSE](../LICENSE).
+Los términos completos están en [LICENSE](../LICENSE).
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](../LICENSE)

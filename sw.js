@@ -1,6 +1,6 @@
 // Change the version whenever the list or the files change.
 const CACHE_PREFIX = 'iconforge-';
-const CACHE_NAME = `${CACHE_PREFIX}v6`;
+const CACHE_NAME = `${CACHE_PREFIX}v7`;
 // src/app/precache.test.js checks this list against the files in src/.
 const PRECACHE = [
   './',
@@ -9,6 +9,9 @@ const PRECACHE = [
   './src/app/styles/base.css',
   './src/app/styles/layout.css',
   './src/app/styles/tokens.css',
+  './src/features/design-prompt/design.md',
+  './src/features/design-prompt/index.js',
+  './src/features/design-prompt/infrastructure/copy-design.js',
   './src/features/icon-set/application/export-icon-set.js',
   './src/features/icon-set/domain/archive-readme.js',
   './src/features/icon-set/domain/ico.js',

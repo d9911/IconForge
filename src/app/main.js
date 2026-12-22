@@ -1,3 +1,4 @@
+import { createDesignPrompt } from '../features/design-prompt/index.js';
 import { createIconSet } from '../features/icon-set/index.js';
 import { createIconSettings } from '../features/icon-settings/index.js';
 import { createLanguage } from '../features/language/index.js';
@@ -18,6 +19,7 @@ const settings = createIconSettings({
   onSubmit: () => iconSet.generate(),
 });
 const iconSet = createIconSet({ t, notify, getImage: () => source.image, getSettings: settings.read });
+createDesignPrompt();
 
 language.apply();
 

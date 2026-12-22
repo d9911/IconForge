@@ -180,3 +180,17 @@
     width: 44px;
   }
 }
+
+/* Windows high contrast mode replaces backgrounds, so states need system colours. */
+@media (forced-colors: active) {
+  .check input,
+  .field--range input,
+  .settings__progress {
+    appearance: auto;
+  }
+
+  .field--range input::-webkit-slider-thumb {
+    appearance: auto;
+    rotate: none;
+  }
+}

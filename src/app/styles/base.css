@@ -198,3 +198,9 @@ main:focus {
     transition: none !important;
   }
 }
+
+@media (forced-colors: active) {
+  svg {
+    stroke: CanvasText !important;
+  }
+}
