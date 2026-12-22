@@ -1,0 +1,31 @@
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.theme-toggle:hover {
+  color: var(--gilt);
+}
+
+.theme-toggle__icon {
+  width: 1.25rem;
+  fill: none;
+  stroke: var(--gilt);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle:not([data-theme-toggle='dark']) [data-theme-icon='dark'],
+.theme-toggle:not([data-theme-toggle='light']) [data-theme-icon='light'],
+.theme-toggle:not([data-theme-toggle='system']) [data-theme-icon='system'] {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .theme-toggle [data-theme-label] {
+    display: none;
+  }
+}

@@ -7,4 +7,5 @@
 !sw.js
 !src/
 !src/**
-src/resource/
+*.test.js
+.DS_Store

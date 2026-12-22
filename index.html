@@ -1,265 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IconForge — генератор иконок PWA</title>
     <meta name="description" content="Создавайте favicon и наборы PWA-иконок разных размеров из одного изображения прямо в браузере." />
-    <meta name="theme-color" content="#121212" />
+    <meta name="author" content="Denis Gutsuliak" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#10201b" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="IconForge" />
-
-    <!-- PWA Manifest -->
-
-    <!-- Favicon -->
-
-    <!-- Apple Touch Icons -->
-
-    <!-- Standard Icons -->
-
-    <link rel="stylesheet" href="./src/style/index.css" />
-    <link rel="stylesheet" href="./src/style/element.css" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="color-scheme" content="dark light" />
-  <link rel="canonical" href="https://icon.d9911.org/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="IconForge — генератор иконок PWA" />
-  <meta property="og:description" content="Создавайте favicon и наборы PWA-иконок разных размеров из одного изображения прямо в браузере." />
-  <meta property="og:url" content="https://icon.d9911.org/" />
-  <meta property="og:image" content="https://icon.d9911.org/src/img/icon-512x512.png" />
-  <meta property="og:image:alt" content="IconForge logo" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="IconForge — генератор иконок PWA" />
-  <meta name="twitter:description" content="Создавайте favicon и наборы PWA-иконок разных размеров из одного изображения прямо в браузере." />
-  <meta name="twitter:image" content="https://icon.d9911.org/src/img/icon-512x512.png" />
-  <link rel="icon" href="./src/img/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./src/img/icon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./src/img/icon-180x180.png" />
-  <link rel="manifest" href="./src/manifest.json" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "IconForge",
-      "url": "https://icon.d9911.org/",
-      "description": "Создавайте favicon и наборы PWA-иконок разных размеров из одного изображения прямо в браузере.",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript. Requires HTML5.",
-      "inLanguage": [
-        "ru"
-      ],
-      "isAccessibleForFree": true
-    }
-  </script>
+    <link rel="canonical" href="https://icon.d9911.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IconForge" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:title" content="IconForge — генератор иконок PWA" />
+    <meta property="og:description" content="Создавайте favicon и наборы PWA-иконок разных размеров из одного изображения прямо в браузере." />
+    <meta property="og:url" content="https://icon.d9911.org/" />
+    <meta property="og:image" content="https://icon.d9911.org/src/img/icon-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="IconForge logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@DenisG991" />
+    <meta name="twitter:title" content="IconForge — генератор иконок PWA" />
+    <meta name="twitter:description" content="Создавайте favicon и наборы PWA-иконок разных размеров из одного изображения прямо в браузере." />
+    <meta name="twitter:image" content="https://icon.d9911.org/src/img/icon-512x512.png" />
+    <link rel="icon" href="src/img/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="src/img/icon-180x180.png" />
+    <link rel="manifest" href="src/manifest.json" />
+    <link rel="stylesheet" href="src/app/styles/tokens.css" />
+    <link rel="stylesheet" href="src/app/styles/base.css" />
+    <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/features/source-image/ui/source-image.css" />
+    <link rel="stylesheet" href="src/features/icon-settings/ui/icon-settings.css" />
+    <link rel="stylesheet" href="src/features/icon-set/ui/icon-set.css" />
+    <link rel="stylesheet" href="src/features/language/ui/language.css" />
+    <link rel="stylesheet" href="src/features/theme/theme.css" />
+    <script type="module" src="src/app/main.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "IconForge",
+        "url": "https://icon.d9911.org/",
+        "description": "Создавайте favicon и наборы PWA-иконок разных размеров из одного изображения прямо в браузере.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "inLanguage": ["ru", "en", "es"],
+        "isAccessibleForFree": true,
+        "image": "https://icon.d9911.org/src/img/icon-512x512.png",
+        "author": {
+          "@type": "Person",
+          "name": "Denis Gutsuliak",
+          "url": "https://d9911.org/",
+          "sameAs": ["https://github.com/d9911", "https://t.me/d9911"]
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skip">Перейти к генератору иконок</a>
-    <header class="header">
-      <nav class="header-toolbar">
-        <a class="header-brand" href="#main-content" aria-label="IconForge">
-          <img src="./src/img/icon-64x64.png" width="32" height="32" alt="" />
-          <h1>IconForge</h1>
-        </a>
-        <nav class="header-actions" aria-label="Настройки отображения" data-i18n-aria="displaySettings">
-            <div class="language-menu">
-              <label class="sr-only" for="languageSelect" data-i18n="language">Язык</label>
-              <select class="language-select" id="languageSelect" tabindex="-1" aria-hidden="true">
-                <option value="ru">Русский</option>
-                <option value="en">English</option>
-                <option value="es">Español</option>
-              </select>
-              <button
-                class="language-menu__trigger"
-                id="language-menu-button"
-                type="button"
-                aria-haspopup="menu"
-                aria-expanded="false"
-                aria-controls="language-menu-list"
-              >
-                <span class="language-menu__flag" aria-hidden="true">RU</span>
-                <span class="language-menu__sr">Язык: </span><span class="language-menu__label">Русский</span>
-                <svg class="language-menu__chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5832 6.00002L7.99657 8.58669L5.4099 6.00002C5.1499 5.74002 4.7299 5.74002 4.4699 6.00002C4.2099 6.26002 4.2099 6.68002 4.4699 6.94002L7.5299 10C7.7899 10.26 8.2099 10.26 8.4699 10L11.5299 6.94002C11.7899 6.68002 11.7899 6.26002 11.5299 6.00002C11.2699 5.74669 10.8432 5.74002 10.5832 6.00002Z" fill="currentColor" /></svg>
-              </button>
-              <div class="language-menu__panel" id="language-menu-list" role="menu" aria-labelledby="language-menu-button" hidden>
-                <button class="language-menu__option" type="button" role="menuitemradio" data-language="ru" aria-checked="true">
-                  <span class="language-menu__flag" aria-hidden="true">RU</span><span>Русский</span><span class="language-menu__check" aria-hidden="true">✓</span>
-                </button>
-                <button class="language-menu__option" type="button" role="menuitemradio" data-language="en" aria-checked="false">
-                  <span class="language-menu__flag" aria-hidden="true">EN</span><span>English</span><span class="language-menu__check" aria-hidden="true">✓</span>
-                </button>
-                <button class="language-menu__option" type="button" role="menuitemradio" data-language="es" aria-checked="false">
-                  <span class="language-menu__flag" aria-hidden="true">ES</span><span>Español</span><span class="language-menu__check" aria-hidden="true">✓</span>
-                </button>
-              </div>
+    <div class="page">
+      <header class="header">
+        <span class="header__brand">IconForge</span>
+        <nav class="header__controls" aria-label="Настройки отображения" data-i18n-aria="displaySettings">
+          <div class="language" data-language-menu>
+            <button class="language__trigger" id="language-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-list">
+              <span class="visually-hidden" data-menu-prefix>Язык: </span>
+              <span data-menu-label>Русский</span>
+              <svg class="language__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+            </button>
+            <div class="language__list" id="language-list" role="menu" aria-labelledby="language-button" hidden>
+              <button class="language__option" type="button" role="menuitemradio" aria-checked="false" data-language="en" lang="en">English</button>
+              <button class="language__option" type="button" role="menuitemradio" aria-checked="false" data-language="es" lang="es">Español</button>
+              <button class="language__option" type="button" role="menuitemradio" aria-checked="true" data-language="ru" lang="ru">Русский</button>
             </div>
-          <button class="theme-toggle" id="themeToggle" type="button" data-theme-value="dark" aria-label="Тема: тёмная">
-            <span class="theme-toggle__icon" aria-hidden="true">☾</span>
-            <span class="theme-toggle__label">Тёмная</span>
+          </div>
+          <button class="theme-toggle" type="button" data-theme-toggle="dark">
+            <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path data-theme-icon="dark" d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z" />
+              <path
+                data-theme-icon="light"
+                d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM12 2v2.3M12 19.7V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.3M19.7 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"
+              />
+              <path data-theme-icon="system" d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 0v17M12 7l6.8-.1M12 12h8.5M12 17l6.8.1" />
+            </svg>
+            <span data-theme-label>Тёмная</span>
           </button>
         </nav>
-      </div>
-    </header>
+      </header>
 
-    <main class="container" id="main-content" tabindex="-1">
-      <section class="header-copy" aria-labelledby="page-heading">
-        <h2 id="page-heading" data-i18n="heading">🎨 PWA Icon Generator</h2>
-        <p data-i18n="subtitle">Создайте полный набор иконок для вашего PWA приложения из одного изображения</p>
-      </section>
-
-      <div class="main-content">
-        <!-- Upload Section -->
-        <div class="upload-section" id="uploadSection">
-          <div class="upload-icon">📁</div>
-          <div class="upload-text" data-i18n="uploadHint">Перетащите изображение сюда или нажмите для выбора файла</div>
-          <div>
-            <button class="btn" id="selectFileBtn" type="button" data-i18n="selectFile">Выбрать файл</button>
-          </div>
-          <input type="file" id="fileInput" class="file-input" accept="image/*" />
+      <main id="main-content" tabindex="-1">
+        <div class="title">
+          <h1 class="title__heading" data-i18n="heading">Генератор иконок PWA</h1>
+          <p class="title__subtitle" data-i18n="subtitle">Полный набор иконок для веб-приложения из одного изображения</p>
         </div>
 
-        <!-- Preview Section -->
-        <div class="preview-section" id="previewSection">
-          <!-- Original Image Preview -->
-          <div class="original-preview">
-            <h3 data-i18n="originalImageHeading">📷 Исходное изображение</h3>
-            <div class="image-container">
-              <img id="originalImage" class="original-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Исходное изображение" data-i18n-alt="originalImageAlt" />
-              <div class="image-placeholder" id="imagePlaceholder">
-                <div class="placeholder-icon">🖼️</div>
-                <div class="placeholder-text" data-i18n="imagePlaceholder">Изображение будет отображено здесь</div>
+        <div class="spread">
+          <section class="leaf" aria-labelledby="source-heading">
+            <h2 class="chapter" id="source-heading">
+              <span class="chapter__number">I</span> <span data-i18n="originalImageHeading">Исходное изображение</span>
+            </h2>
+            <div class="source" data-drop-zone>
+              <div class="source__plate" data-source-plate>
+                <!-- The full icon set as nested outlines, 16 to 512 px. -->
+                <svg class="source__empty" viewBox="0 0 264 264" aria-hidden="true">
+                  <g transform="translate(4 4)">
+                    <rect x="0" y="0" width="256" height="256" rx="38.4" />
+                    <rect x="32" y="32" width="192" height="192" rx="28.8" />
+                    <rect x="64" y="64" width="128" height="128" rx="19.2" />
+                    <rect x="80" y="80" width="96" height="96" rx="14.4" />
+                    <rect x="90" y="90" width="76" height="76" rx="11.4" />
+                    <rect x="96" y="96" width="64" height="64" rx="9.6" />
+                    <rect x="104" y="104" width="48" height="48" rx="7.2" />
+                    <rect x="110" y="110" width="36" height="36" rx="5.4" />
+                    <rect x="116" y="116" width="24" height="24" rx="3.6" />
+                    <rect class="source__smallest" x="120" y="120" width="16" height="16" rx="2.4" />
+                  </g>
+                </svg>
               </div>
+              <dl class="source__details" data-source-details hidden></dl>
+              <p class="source__hint" data-i18n="uploadHint">Перетащите изображение сюда или выберите файл</p>
+              <button class="button" type="button" data-file-button data-i18n="selectFile">Выбрать файл</button>
+              <input type="file" accept="image/*" hidden data-file-input />
             </div>
-            <div id="imageInfo"></div>
-          </div>
+          </section>
 
-          <!-- Controls -->
-          <div class="controls">
-            <div class="control-group">
-              <label for="appName" data-i18n="appName">Название приложения:</label>
-              <input type="text" id="appName" value="MarkMirror Mobile" placeholder="Название приложения" data-i18n-placeholder="appNamePlaceholder" />
-            </div>
-
-            <div class="control-group">
-              <label for="shortName" data-i18n="shortName">Короткое название:</label>
-              <input type="text" id="shortName" value="MarkMirror" placeholder="Короткое название" data-i18n-placeholder="shortNamePlaceholder" />
-            </div>
-
-            <div class="control-group">
-              <label for="themeColor" data-i18n="themeColor">Цвет темы:</label>
-              <div class="color-input-wrapper">
-                <input type="color" id="themeColor" value="#007bff" />
-                <input type="text" id="themeColorPreview" class="color-preview" value="#007bff" readonly />
+          <section class="leaf" aria-labelledby="settings-heading">
+            <h2 class="chapter" id="settings-heading"><span class="chapter__number">II</span> <span data-i18n="settingsHeading">Параметры</span></h2>
+            <form class="settings" data-settings-form>
+              <label class="field field--wide">
+                <span data-i18n="appName">Название приложения</span>
+                <input type="text" name="appName" placeholder="Название приложения" data-i18n-placeholder="appNamePlaceholder" />
+              </label>
+              <label class="field field--wide">
+                <span data-i18n="shortName">Короткое название</span>
+                <input type="text" name="shortName" placeholder="Короткое название" data-i18n-placeholder="shortNamePlaceholder" />
+              </label>
+              <label class="field field--color">
+                <span data-i18n="themeColor">Цвет темы</span>
+                <input type="color" name="themeColor" value="#007bff" />
+                <span class="field__value" data-value-of="themeColor"></span>
+              </label>
+              <label class="field field--color">
+                <span data-i18n="backgroundColor">Цвет фона</span>
+                <input type="color" name="backgroundColor" value="#ffffff" />
+                <span class="field__value" data-value-of="backgroundColor"></span>
+              </label>
+              <label class="field field--range">
+                <span data-i18n="cornerRadius">Скругление углов</span>
+                <span class="field__value" data-value-of="cornerRadius"></span>
+                <input type="range" name="cornerRadius" min="0" max="50" value="15" />
+              </label>
+              <label class="field field--range">
+                <span data-i18n="padding">Отступы</span>
+                <span class="field__value" data-value-of="padding"></span>
+                <input type="range" name="padding" min="0" max="30" value="10" />
+              </label>
+              <label class="check">
+                <input type="checkbox" name="addBackground" checked />
+                <span data-i18n="addBackground">Добавить фон к иконкам</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="useMinimalSet" />
+                <span data-i18n="minimalSet">Минимальный набор размеров</span>
+              </label>
+              <div class="settings__actions">
+                <button class="button button--seal" type="submit" data-i18n="generate">Сгенерировать иконки</button>
+                <button class="link-button" type="reset" data-i18n="reset">Сбросить настройки</button>
+                <span class="settings__saved" data-saved-note data-i18n="saved">Настройки сохранены</span>
               </div>
-            </div>
-
-            <div class="control-group">
-              <label for="backgroundColor" data-i18n="backgroundColor">Цвет фона:</label>
-              <div class="color-input-wrapper">
-                <input type="color" id="backgroundColor" value="#ffffff" />
-                <input type="text" id="backgroundColorPreview" class="color-preview" value="#ffffff" readonly />
-              </div>
-            </div>
-
-            <div class="control-group">
-              <label for="cornerRadius" data-i18n="cornerRadius">Скругление углов (%):</label>
-              <input type="range" id="cornerRadius" min="0" max="50" value="15" />
-              <span id="radiusValue">15%</span>
-            </div>
-
-            <div class="control-group">
-              <label for="padding" data-i18n="padding">Отступы (%):</label>
-              <input type="range" id="padding" min="0" max="30" value="10" />
-              <span id="paddingValue">10%</span>
-            </div>
-
-            <div class="control-group">
-              <div class="toggle-container">
-                <label class="switch">
-                  <input type="checkbox" id="addBackground" checked />
-                  <span class="slider"></span>
-                </label>
-                <label class="toggle-label" for="addBackground" data-i18n="addBackground">Добавить фон к иконкам</label>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <div class="toggle-container">
-                <label class="switch">
-                  <input type="checkbox" id="useMinimalSet" />
-                  <span class="slider"></span>
-                </label>
-                <label class="toggle-label" for="useMinimalSet" data-i18n="minimalSet">Минимальный набор размеров</label>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <button class="btn btn-secondary" onclick="iconGenerator.resetSettings()" data-i18n="reset">🔄 Сбросить настройки</button>
-              <div class="settings-status" id="settingsStatus" style="display: none;">
-                <small data-i18n="saved">💾 Настройки сохранены</small>
-              </div>
-            </div>
-          </div>
-
-          <!-- Generate Button -->
-          <div style="text-align: center; margin: 2rem 0">
-            <button class="btn btn-success" id="generateBtn" onclick="generateIcons()" data-i18n="generate">🚀 Сгенерировать иконки</button>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="progress-bar" id="progressBar" style="display: none" role="progressbar" aria-label="Создание иконок" data-i18n-aria="progress">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-
-          <!-- Status Messages -->
-          <div id="statusMessage" role="status" aria-live="polite"></div>
-
-          <!-- Generated Icons Grid -->
-          <div class="icons-grid" id="iconsGrid"></div>
-
-          <!-- Download Actions -->
-          <div class="download-actions" id="downloadActions" style="display: none">
-            <h3 data-i18n="downloads">📦 Скачать результаты</h3>
-            <button class="btn btn-success" onclick="downloadAllIcons()" data-i18n="downloadAll">📁 Скачать все иконки (ZIP)</button>
-            <button class="btn btn-secondary" onclick="downloadManifest()" data-i18n="downloadManifest">📄 Скачать manifest.json</button>
-            <button class="btn btn-secondary" onclick="downloadFavicon()" data-i18n="downloadFavicon">🌐 Скачать favicon.ico</button>
-            <button class="btn" onclick="copyManifest()" data-i18n="copyManifest">📋 Копировать manifest.json</button>
-
-            <!-- Manifest Preview -->
-            <div class="manifest-preview" id="manifestPreview"></div>
-          </div>
+              <progress class="settings__progress" aria-label="Создание иконок" data-i18n-aria="progress" data-progress hidden></progress>
+            </form>
+          </section>
         </div>
-      </div>
-      <footer class="app-footer">
+
+        <section class="icon-set" aria-labelledby="set-heading" data-icon-set hidden>
+          <h2 class="chapter" id="set-heading"><span class="chapter__number">III</span> <span data-i18n="setHeading">Набор иконок</span></h2>
+          <div class="icon-set__grid" data-icon-grid></div>
+          <div class="icon-set__actions" data-icon-actions hidden>
+            <button class="button button--seal" type="button" data-download-archive data-i18n="downloadAll">Скачать все иконки (ZIP)</button>
+            <button class="button" type="button" data-download-manifest data-i18n="downloadManifest">Скачать manifest.json</button>
+            <button class="button" type="button" data-download-favicon data-i18n="downloadFavicon">Скачать favicon.ico</button>
+            <button class="button" type="button" data-copy-manifest data-i18n="copyManifest">Копировать manifest.json</button>
+            <pre
+              class="icon-set__manifest"
+              tabindex="0"
+              role="region"
+              aria-label="Содержимое manifest.json"
+              data-i18n-aria="manifestPreview"
+              data-manifest-preview
+            ></pre>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
         <span data-i18n="footer">Создание PWA-иконок выполняется локально в браузере.</span>
-        <a href="https://d9911.org/">d9911.org</a>
+        <span class="footer__links">
+          <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
+          <a href="https://github.com/d9911/IconForge">GitHub</a>
+        </span>
       </footer>
-    </main>
-
-    <!-- External Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
-    <!-- Application Scripts -->
-    <script src="./src/script/image-loader.js"></script>
-    <script src="./src/script/manifest-generator.js"></script>
-    <script src="./src/script/index.js"></script>
-    <script src="./src/script/icon-generator.js"></script>
-
-    <!-- PWA Service Worker Registration -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker
-            .register('./sw.js')
-            .then(registration => {
-              console.log('SW registered: ', registration);
-            })
-            .catch(registrationError => {
-              console.log('SW registration failed: ', registrationError);
-            });
-        });
-      }
-    </script>
+    </div>
+    <p class="status" role="status" data-status></p>
   </body>
 </html>

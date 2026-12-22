@@ -1,0 +1,52 @@
+.language {
+  position: relative;
+}
+
+.language__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+
+.language__trigger:hover {
+  color: var(--gilt);
+}
+
+.language__chevron {
+  width: 1rem;
+  fill: none;
+  stroke: var(--gilt);
+  stroke-width: 1.5;
+}
+
+.language__trigger[aria-expanded='true'] .language__chevron {
+  transform: rotate(180deg);
+}
+
+.language__list {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  display: grid;
+  width: 170px;
+  padding: 0.4rem;
+  border: 1px solid var(--gilt);
+  background: var(--field);
+}
+
+.language__option {
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  text-align: left;
+}
+
+.language__option:is(:hover, :focus-visible) {
+  outline: 1px solid var(--gilt);
+  outline-offset: -1px;
+}
+
+.language__option[aria-checked='true'] {
+  color: var(--gilt);
+  font-style: italic;
+}

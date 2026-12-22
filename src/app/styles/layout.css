@@ -1,0 +1,146 @@
+.page {
+  width: min(100% - 3rem, 1120px);
+  margin-inline: auto;
+  padding-block: 1.25rem 5rem;
+}
+
+.header {
+  /* The language list opens over the title. */
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--gilt-faint);
+}
+
+.header__brand {
+  color: var(--gilt);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.header__controls {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.title {
+  padding-block: clamp(2rem, 6vh, 3.5rem) clamp(1.75rem, 5vh, 3rem);
+}
+
+.title__heading {
+  max-width: 24ch;
+  font-size: clamp(2.6rem, 7vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.title__subtitle {
+  max-width: 44ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+/* Two facing pages of an open book. */
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--gilt);
+  background: var(--leaf);
+}
+
+.leaf {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.leaf + .leaf {
+  border-left: 1px solid var(--gilt-faint);
+}
+
+.spread::before,
+.spread::after {
+  position: absolute;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--gilt);
+  content: '';
+  rotate: 45deg;
+  translate: -50% 0;
+}
+
+.spread::before {
+  top: -6px;
+}
+
+.spread::after {
+  bottom: -6px;
+}
+
+.chapter {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.5rem;
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.chapter__number {
+  color: var(--gilt);
+  font-style: italic;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gilt-faint);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.footer__links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer a {
+  color: var(--gilt);
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 800px) {
+  .page {
+    width: min(100% - 1.5rem, 1120px);
+  }
+
+  .header__controls {
+    gap: 1rem;
+  }
+
+  .spread {
+    grid-template-columns: 1fr;
+  }
+
+  .leaf + .leaf {
+    border-top: 1px solid var(--gilt-faint);
+    border-left: 0;
+  }
+}

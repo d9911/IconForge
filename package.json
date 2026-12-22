@@ -1,0 +1,26 @@
+{
+  "name": "iconforge",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Browser tool that builds a PWA icon set and a favicon from a single image.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "check": "node .github/scripts/check-site.mjs",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d9911/IconForge.git"
+  },
+  "author": {
+    "name": "Denis Gutsuliak",
+    "email": "admin@d9911.org",
+    "url": "https://d9911.org/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/d9911/IconForge/issues"
+  },
+  "homepage": "https://icon.d9911.org/"
+}
